@@ -27,7 +27,7 @@ saas-crm/
 ## 📋 Skema Milestone & Issues
 
 ### Milestone 1: Foundation, Multi-Tenant Schema & Auth
-- [x] **Issue #1 — Project & Monorepo Setup**
+- [ ] **Issue #1 — Project & Monorepo Setup**
   Inisialisasi `saas-crm/backend` (NestJS + TypeScript + Prisma) dan `saas-crm/frontend` (React + TypeScript + Vite + Tailwind CSS + Recharts).
 - [ ] **Issue #2 — Multi-Tenant Database Modeling**
   Perancangan skema `Tenant`, `User`, `Membership` (RBAC 4 Role: `OWNER`, `ADMIN`, `SALES_REP`, `VIEWER`), `PipelineStage`, `Lead`, `Deal`, `ActivityLog`, dan `Subscription` dengan isolasi `tenantId` ketat.
