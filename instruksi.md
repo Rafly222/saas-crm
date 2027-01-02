@@ -35,7 +35,7 @@ saas-crm/
   Implementasi registrasi/login JWT, middleware/guard ekstraksi `x-tenant-id`, serta `@Roles()` guard untuk perizinan berbasis peran.
 
 ### Milestone 2: Core CRM, Leads & Sales Pipeline
-- [ ] **Issue #4 — Tenant & Team Management API**
+- [x] **Issue #4 — Tenant & Team Management API**
   Endpoint manajemen profil perusahaan (tenant), undang anggota tim, dan ubah role.
 - [ ] **Issue #5 — Leads Management API**
   CRUD Leads dengan pencarian, filter status, dan isolasi data antar-tenant.
