@@ -7,4 +7,164 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Multi-tenant models will be implemented in Issue #2
+enum Role {
+  OWNER
+  ADMIN
+  SALES_REP
+  VIEWER
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  LOST
+}
+
+enum SubscriptionPlan {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+model Tenant {
+  id           String           @id @default(cuid())
+  name         String
+  slug         String           @unique
+  plan         SubscriptionPlan @default(FREE)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  memberships  Membership[]
+  stages       PipelineStage[]
+  leads        Lead[]
+  deals        Deal[]
+  activityLogs ActivityLog[]
+  subscription Subscription?
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String
+  avatarUrl    String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  memberships  Membership[]
+  assignedLeads Lead[]       @relation("AssignedLeads")
+  ownedDeals   Deal[]        @relation("OwnedDeals")
+  activities   ActivityLog[]
+}
+
+model Membership {
+  id        String   @id @default(cuid())
+  userId    String
+  tenantId  String
+  role      Role     @default(SALES_REP)
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tenantId])
+  @@index([tenantId])
+}
+
+model PipelineStage {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  position  Int
+  color     String   @default("#06b6d4")
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deals  Deal[]
+
+  @@index([tenantId, position])
+}
+
+model Lead {
+  id             String     @id @default(cuid())
+  tenantId       String
+  assignedToId   String?
+  name           String
+  email          String?
+  phone          String?
+  company        String?
+  status         LeadStatus @default(NEW)
+  estimatedValue Int        @default(0)
+  source         String?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  tenant     Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  assignedTo User?         @relation("AssignedLeads", fields: [assignedToId], references: [id], onDelete: SetNull)
+  deals      Deal[]
+  activities ActivityLog[]
+
+  @@index([tenantId, status])
+  @@index([tenantId, assignedToId])
+}
+
+model Deal {
+  id                String    @id @default(cuid())
+  tenantId          String
+  stageId           String
+  leadId            String?
+  ownerId           String?
+  title             String
+  value             Int       @default(0)
+  position          Int       @default(0)
+  expectedCloseDate DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  tenant     Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  stage      PipelineStage @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  lead       Lead?         @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  owner      User?         @relation("OwnedDeals", fields: [ownerId], references: [id], onDelete: SetNull)
+  activities ActivityLog[]
+
+  @@index([tenantId, stageId])
+  @@index([tenantId, ownerId])
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  tenantId    String
+  actorId     String?
+  leadId      String?
+  dealId      String?
+  action      String
+  description String
+  createdAt   DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  actor  User?  @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  lead   Lead?  @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  deal   Deal?  @relation(fields: [dealId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, createdAt])
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  tenantId           String             @unique
+  plan               SubscriptionPlan   @default(FREE)
+  status             SubscriptionStatus @default(ACTIVE)
+  externalCustomerId String?
+  currentPeriodEnd   DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
