@@ -37,7 +37,7 @@ saas-crm/
 ### Milestone 2: Core CRM, Leads & Sales Pipeline
 - [x] **Issue #4 — Tenant & Team Management API**
   Endpoint manajemen profil perusahaan (tenant), undang anggota tim, dan ubah role.
-- [ ] **Issue #5 — Leads Management API**
+- [x] **Issue #5 — Leads Management API**
   CRUD Leads dengan pencarian, filter status, dan isolasi data antar-tenant.
 - [ ] **Issue #6 — Sales Pipeline & Deals Kanban API**
   Endpoint pengelolaan tahapan pipeline (*Qualification*, *Proposal*, *Negotiation*, *Closed Won/Lost*) dan perpindahan kartu deal.
