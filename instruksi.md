@@ -51,7 +51,7 @@ saas-crm/
 ### Milestone 4: Frontend SaaS UI & Integrasi Portofolio
 - [x] **Issue #9 — Auth, Tenant Switcher & RBAC Layout**
   Halaman Login/Register, pemilih workspace/perusahaan, dan navigasi sesuai role.
-- [ ] **Issue #10 — Kanban Pipeline Board & Leads UI**
+- [x] **Issue #10 — Kanban Pipeline Board & Leads UI**
   Papan Kanban interaktif untuk memindahkan *deal* antar-tahap + tabel manajemen *leads*.
 - [ ] **Issue #11 — Analytics Dashboard (Recharts) & Billing UI**
   Grafik analitik interaktif dengan Recharts serta halaman simulasi upgrade paket & webhook.
