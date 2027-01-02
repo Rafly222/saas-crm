@@ -4,6 +4,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { LeadsModule } from './leads/leads.module';
+import { PipelineModule } from './pipeline/pipeline.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { TenantsModule } from './tenants/tenants.module';
 
@@ -16,6 +17,7 @@ import { TenantsModule } from './tenants/tenants.module';
     AuthModule,
     TenantsModule,
     LeadsModule,
+    PipelineModule,
   ],
   controllers: [AppController],
   providers: [AppService],
