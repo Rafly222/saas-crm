@@ -43,7 +43,7 @@ saas-crm/
   Endpoint pengelolaan tahapan pipeline (*Qualification*, *Proposal*, *Negotiation*, *Closed Won/Lost*) dan perpindahan kartu deal.
 
 ### Milestone 3: Analytics, Caching & Billing Webhook
-- [ ] **Issue #7 — Analytics Dashboard & Caching**
+- [x] **Issue #7 — Analytics Dashboard & Caching**
   Endpoint agregasi metrik (total pipeline value, win rate, grafik bulanan) dengan caching layer.
 - [ ] **Issue #8 — SaaS Billing & Payment Webhook Simulation**
   Simulasi paket langganan (*Free*, *Pro*, *Enterprise*) dan endpoint webhook pembayaran dengan verifikasi signature.
