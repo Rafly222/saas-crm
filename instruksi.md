@@ -31,7 +31,7 @@ saas-crm/
   Inisialisasi `saas-crm/backend` (NestJS + TypeScript + Prisma) dan `saas-crm/frontend` (React + TypeScript + Vite + Tailwind CSS + Recharts).
 - [x] **Issue #2 — Multi-Tenant Database Modeling**
   Perancangan skema `Tenant`, `User`, `Membership` (RBAC 4 Role: `OWNER`, `ADMIN`, `SALES_REP`, `VIEWER`), `PipelineStage`, `Lead`, `Deal`, `ActivityLog`, dan `Subscription` dengan isolasi `tenantId` ketat.
-- [ ] **Issue #3 — JWT Auth, Tenant Context & RBAC Guards**
+- [x] **Issue #3 — JWT Auth, Tenant Context & RBAC Guards**
   Implementasi registrasi/login JWT, middleware/guard ekstraksi `x-tenant-id`, serta `@Roles()` guard untuk perizinan berbasis peran.
 
 ### Milestone 2: Core CRM, Leads & Sales Pipeline
