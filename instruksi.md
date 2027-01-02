@@ -49,7 +49,7 @@ saas-crm/
   Simulasi paket langganan (*Free*, *Pro*, *Enterprise*) dan endpoint webhook pembayaran dengan verifikasi signature.
 
 ### Milestone 4: Frontend SaaS UI & Integrasi Portofolio
-- [ ] **Issue #9 — Auth, Tenant Switcher & RBAC Layout**
+- [x] **Issue #9 — Auth, Tenant Switcher & RBAC Layout**
   Halaman Login/Register, pemilih workspace/perusahaan, dan navigasi sesuai role.
 - [ ] **Issue #10 — Kanban Pipeline Board & Leads UI**
   Papan Kanban interaktif untuk memindahkan *deal* antar-tahap + tabel manajemen *leads*.
